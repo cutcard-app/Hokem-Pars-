@@ -76,3 +76,39 @@ button{font:inherit;color:inherit}
 @media(max-width:390px){.profile-copy strong{font-size:15px}.profile-button{padding-right:8px}.avatar-ring{width:51px;height:51px;flex-basis:51px}.coin-wallet{min-width:113px}.coin-wallet strong{font-size:12px}.brand{height:235px}.brand-frame{height:150px}.game-actions{width:82vw}.bottom-nav{min-height:104px}.nav-icon{width:46px;height:46px}.bottom-nav small{font-size:9px}}
 @media(max-height:720px) and (max-width:700px){.brand{height:210px}.brand-frame{height:137px}.game-button{height:57px}.bottom-nav{min-height:94px}.nav-icon{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+
+/* Reference-menu finishing pass: Persian royal frame, etched texture and stronger gold relief */
+.home-screen:before{
+ content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+ border:1px solid #d6a64d88;
+ background:
+  radial-gradient(ellipse at 0 0,transparent 0 38px,#d9aa55 39px,#765020 41px,transparent 44px),
+  radial-gradient(ellipse at 100% 0,transparent 0 38px,#d9aa55 39px,#765020 41px,transparent 44px),
+  radial-gradient(ellipse at 0 100%,transparent 0 44px,#d9aa55 45px,#765020 48px,transparent 51px),
+  radial-gradient(ellipse at 100% 100%,transparent 0 44px,#d9aa55 45px,#765020 48px,transparent 51px);
+}
+.scene:before,.scene:after{
+ content:"";position:absolute;bottom:2px;width:clamp(72px,13vw,160px);height:210px;
+ border:3px double #c99743;opacity:.78;pointer-events:none;z-index:1;
+ background:repeating-radial-gradient(ellipse at bottom,transparent 0 9px,#c9974355 10px 11px,transparent 12px 19px);
+ filter:drop-shadow(0 0 5px #000);
+}
+.scene:before{left:-24px;border-right:0;border-radius:0 100% 0 0;transform:skewY(-13deg)}
+.scene:after{right:-24px;border-left:0;border-radius:100% 0 0 0;transform:skewY(13deg)}
+.profile-button,.coin-wallet,.settings-top,.game-button,.nav-icon{backdrop-filter:blur(3px)}
+.profile-button{border-color:#e8bd65;box-shadow:0 0 0 2px #071719,0 0 0 4px #9a6b2c,0 8px 20px #000b,inset 0 0 16px #f4c96b22}
+.avatar-ring{background:radial-gradient(circle at 35% 25%,#8a8068,#34494a 48%,#071719 78%);border-color:#ffe6a4}
+.brand-frame{border-color:#f0c568;box-shadow:inset 0 0 0 7px #071719,inset 0 0 0 10px #9b7138,0 0 0 2px #2b1d0a,0 0 28px #e0a94488}
+.game-button{border-color:#e9bb60;box-shadow:inset 0 0 0 3px #061719,inset 0 0 0 5px #8e682f,inset 0 0 24px #d4a04430,0 7px 17px #000c}
+.game-button:active,.bottom-nav button:active .nav-icon{transform:translateY(2px);filter:brightness(1.25)}
+.bottom-nav{border-color:#efc467;box-shadow:0 -8px 25px #000d,inset 0 9px 22px #e6b65325}
+.bottom-nav button{transition:transform .18s,filter .18s}
+.bottom-nav button:hover{transform:translateY(-3px)}
+.nav-icon{border-color:#efc467;box-shadow:0 0 0 3px #04191b,0 0 0 5px #8e682f,0 6px 16px #000c,inset 0 0 16px #e8b95722}
+@media(max-width:700px){
+ .home-screen:before{border-width:1px}
+ .scene:before,.scene:after{height:130px;width:60px;bottom:0}
+ .brand-frame{box-shadow:inset 0 0 0 4px #071719,inset 0 0 0 6px #9b7138,0 0 22px #e0a94466}
+ .game-button{box-shadow:inset 0 0 0 2px #061719,inset 0 0 0 4px #8e682f,inset 0 0 16px #d4a04430,0 5px 12px #000c}
+}
