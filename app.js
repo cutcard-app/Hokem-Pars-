@@ -1,4 +1,4 @@
-const statusNote = document.getElementById("status-note");\n\nconst enterTable = () => { window.location.href = "table.html"; };
+const statusNote = document.getElementById("status-note");
 
 // ورود به میز بازی از هر سه گزینه شروع بازی
 document.querySelectorAll("[data-action]").forEach((button) => {
