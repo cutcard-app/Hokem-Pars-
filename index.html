@@ -3,65 +3,100 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101b1b">
-  <meta name="description" content="Hokem Pars — بازی آنلاین حکم با حال‌وهوای ایرانی">
+  <meta name="theme-color" content="#091718">
+  <meta name="description" content="Hokem Pars — تجربه‌ای باشکوه از بازی حکم با الهام از ایران">
   <title>Hokem Pars | حُکم پارس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <style>.table-preview-link{display:inline-flex;gap:12px;align-items:center;margin-top:8px;color:#d7b56d;text-decoration:none;font-size:11px;border-bottom:1px solid #a98a5066;padding:5px 2px}.table-preview-link span{font-size:17px}</style>
 </head>
 <body>
   <main class="home-screen">
-    <div class="ambient ambient-one" aria-hidden="true"></div>
-    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="top-glow" aria-hidden="true"></div>
 
     <header class="topbar">
-      <button class="profile-button" type="button" aria-label="پروفایل">
-        <span class="profile-icon">♙</span>
+      <button class="profile-button" type="button" aria-label="پروفایل بازیکن">
+        <span class="profile-avatar">م</span>
         <span class="profile-copy"><strong>مهمان</strong><small>پروفایل بازیکن</small></span>
+        <span class="profile-chevron">⌄</span>
       </button>
       <a class="brand" href="#" aria-label="Hokem Pars">
-        <span class="brand-mark">♛</span>
-        <span><strong>HOKEM PARS</strong><small>حُکم پارس</small></span>
+        <span class="brand-emblem"><span>♛</span></span>
+        <span class="brand-word"><strong>HOKEM PARS</strong><small>حُکم پارس</small></span>
       </a>
     </header>
 
     <section class="hero" aria-labelledby="hero-title">
-      <div class="landmark landmark-left" aria-hidden="true"><span>𓂀</span></div>
-      <div class="landmark landmark-right" aria-hidden="true"><span>✦</span></div>
-      <p class="eyebrow">یک بازی اصیل، یک رقابت تازه</p>
-      <h1 id="hero-title">حُکم پارس</h1>
-      <p class="hero-subtitle">چهار بازیکن؛ یک میدان رقابت</p>
-      <div class="ornament" aria-hidden="true"><i></i><span>✦</span><i></i></div>
-
-      <div class="game-actions">
-        <button class="primary-action" type="button" data-action="online">
-          <span class="action-icon">♧</span>
-          <span><strong>شروع بازی آنلاین</strong><small>همراه بازیکنان دیگر</small></span>
-          <b>←</b>
-        </button>
-        <button class="secondary-action" type="button" data-action="friends">
-          <span class="action-icon">♙</span>
-          <span><strong>بازی با دوستان</strong><small>ساخت اتاق و دعوت دوستان</small></span>
-          <b>←</b>
-        </button>
-        <button class="secondary-action" type="button" data-action="quick">
-          <span class="action-icon">✧</span>
-          <span><strong>بازی سریع</strong><small>ورود سریع به یک میز</small></span>
-          <b>←</b>
-        </button>
+      <div class="scene" aria-hidden="true">
+        <div class="sun-disc"></div>
+        <div class="mountain mountain-back"></div>
+        <div class="mountain mountain-front"></div>
+        <div class="stars">✦　 ·　　 ✧　　　　 ·　✦</div>
+        <svg class="iran-silhouette" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax meet" role="presentation">
+          <defs>
+            <linearGradient id="stone" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b99b62" stop-opacity=".82"/><stop offset="1" stop-color="#705b38" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="tower" x1="0" x2="1"><stop stop-color="#c5a66a" stop-opacity=".25"/><stop offset=".5" stop-color="#e0c58c" stop-opacity=".75"/><stop offset="1" stop-color="#9d7c48" stop-opacity=".2"/></linearGradient>
+          </defs>
+          <!-- Persepolis-inspired terrace and columns -->
+          <path d="M80 270H600V282H80Z M110 252H575V264H110Z M145 236H540V247H145Z" fill="url(#stone)"/>
+          <path d="M155 225h16v-67h-16z M198 225h16v-67h-16z M241 225h16v-67h-16z M284 225h16v-67h-16z M327 225h16v-67h-16z M370 225h16v-67h-16z M413 225h16v-67h-16z M456 225h16v-67h-16z" fill="url(#stone)"/>
+          <path d="M145 153h305l-12-13H157z M153 136h290l-14-12H167z" fill="url(#stone)"/>
+          <path d="M135 236h340v7H135z" fill="#c6a76c" opacity=".55"/>
+          <!-- Cyrus tomb silhouette -->
+          <path d="M520 236h190v12H520z M538 224h154v12H538z M553 211h124v13H553z M568 196h94v15h-94z M582 181h66v15h-66z M594 167h42v14h-42z M606 154h18v13h-18z" fill="url(#stone)"/>
+          <path d="M572 196h86l-8-9h-70z" fill="#d2b77f" opacity=".55"/>
+          <!-- Milad Tower -->
+          <path d="M804 276L818 276 826 205 835 205 841 160 846 160 850 205 859 205 869 276 884 276 865 282 822 282Z" fill="url(#tower)"/>
+          <path d="M826 205h39l-5 9h-30z M834 160h16v-17h-16z M838 143h8V94h-8z M840 94h4V62h-4z" fill="#d9bd82" opacity=".8"/>
+          <path d="M839 62h6l-3-16z" fill="#e1c98e"/>
+          <path d="M797 276h95v5h-95z" fill="#c9aa70" opacity=".4"/>
+          <g fill="#e4ca91" opacity=".45"><circle cx="158" cy="151" r="3"/><circle cx="450" cy="151" r="3"/><circle cx="580" cy="193" r="2"/><circle cx="664" cy="193" r="2"/></g>
+        </svg>
+        <div class="scene-horizon"></div>
       </div>
-      <p class="coming-note" id="status-note">به‌زودی، رقابت آنلاین آغاز می‌شود</p>
-      <a class="table-preview-link" href="table.html">مشاهده پیش‌نمایش میز بازی <span>←</span></a>
+
+      <div class="hero-content">
+        <div class="royal-label"><span></span> میراثی از هوش، رفاقت و رقابت <span></span></div>
+        <div class="title-lockup">
+          <span class="title-side-mark">❧</span>
+          <div><h1 id="hero-title">حُکم پارس</h1><p>HOKEM PARS</p></div>
+          <span class="title-side-mark mirrored">❧</span>
+        </div>
+        <p class="hero-subtitle">چهار بازیکن؛ یک میدان رقابت</p>
+        <div class="title-divider"><i></i><b>✦</b><i></i></div>
+
+        <div class="game-actions">
+          <button class="primary-action" type="button" data-action="online">
+            <span class="action-symbol">♧</span>
+            <span class="action-copy"><strong>شروع بازی آنلاین</strong><small>رقابت با بازیکنان سراسر ایران</small></span>
+            <span class="action-arrow">←</span>
+          </button>
+          <button class="secondary-action" type="button" data-action="friends">
+            <span class="action-symbol">♙</span>
+            <span class="action-copy"><strong>بازی با دوستان</strong><small>اتاق اختصاصی خودت را بساز</small></span>
+            <span class="action-arrow">←</span>
+          </button>
+          <button class="secondary-action" type="button" data-action="quick">
+            <span class="action-symbol">✧</span>
+            <span class="action-copy"><strong>بازی سریع</strong><small>بدون معطلی وارد رقابت شو</small></span>
+            <span class="action-arrow">←</span>
+          </button>
+        </div>
+        <p class="coming-note" id="status-note">آماده‌ای برای یک دست حکم؟</p>
+      </div>
     </section>
 
     <nav class="bottom-nav" aria-label="منوی اصلی">
-      <button type="button" data-section="shop"><span>◇</span><small>فروشگاه</small></button>
-      <button type="button" data-section="trophies"><span>♜</span><small>افتخارات</small></button>
-      <button type="button" data-section="stats"><span>▥</span><small>آمار</small></button>
-      <button type="button" data-section="ranking"><span>♕</span><small>رده‌بندی</small></button>
-      <button type="button" data-section="settings"><span>⚙</span><small>تنظیمات</small></button>
+      <button type="button" data-section="shop"><span class="nav-icon">◇</span><small>فروشگاه</small></button>
+      <button type="button" data-section="trophies"><span class="nav-icon">♜</span><small>افتخارات</small></button>
+      <button type="button" class="nav-home" aria-label="خانه"><span>♛</span></button>
+      <button type="button" data-section="stats"><span class="nav-icon">▥</span><small>آمار</small></button>
+      <button type="button" data-section="ranking"><span class="nav-icon">♕</span><small>رده‌بندی</small></button>
+      <button type="button" data-section="settings"><span class="nav-icon">⚙</span><small>تنظیمات</small></button>
     </nav>
-    <footer>HOKEM PARS <span>•</span> ساخته‌شده با الهام از فرهنگ ایرانی</footer>
+    <footer><span>HOKEM PARS</span><i>✦</i> با الهام از شکوه ایران</footer>
   </main>
   <script src="app.js"></script>
 </body>
