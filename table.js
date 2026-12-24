@@ -1,6 +1,33 @@
-document.querySelectorAll(".playing-card").forEach((card) => {
-  card.addEventListener("click", () => {
-    document.querySelectorAll(".playing-card").forEach((item) => item.classList.remove("selected"));
-    card.classList.add("selected");
-  });
-});
+(()=>{
+"use strict";
+const suits=["♠","♥","♦","♣"], suitNames={"♠":"پیک","♥":"دل","♦":"خشت","♣":"گشنیز"}, ranks=["2","3","4","5","6","7","8","9","10","J","Q","K","A"], rankFa={"J":"سرباز","Q":"بی‌بی","K":"شاه","A":"آس"};
+const $=id=>document.getElementById(id), fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+let state, timer=null;
+const team=p=>p%2===0?0:1, playerNames=["شما","بازیکن غرب","بازیکن شمال","بازیکن شرق"];
+function fresh(){if(timer)clearTimeout(timer);let deck=[];for(const s of suits)for(let i=0;i<ranks.length;i++)deck.push({s,r:ranks[i],v:i});for(let i=deck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+ const hands=[[],[],[],[]];for(let n=0;n<5;n++)for(let p=0;p<4;p++)hands[p].push(deck.pop());
+ state={hands,deck,firstHands:hands.map(h=>h.slice()),trump:null,leader:0,turn:0,trick:[],tricks:[0,0],score:[0,0],handNo:1,phase:"choose",hakem:0,selected:null,over:false};
+ // Player is hakim on the opening hand so the trump choice is interactive.
+ state.hakem=0;state.turn=0;render();showTrump();
+}
+function sortHand(h){h.sort((a,b)=>suits.indexOf(a.s)-suits.indexOf(b.s)||b.v-a.v)}
+function showTrump(){ $("modal").classList.remove("hidden");$("modal-title").textContent="انتخاب حکم";$("modal-text").textContent="خال حکم این دست رو انتخاب کن.";const box=$("suit-choices");box.innerHTML="";state.pick=null;suits.forEach(s=>{let b=document.createElement("button");b.className="suit-choice"+(["♥","♦"].includes(s)?" red":"");b.type="button";b.textContent=s;b.setAttribute("aria-label",suitNames[s]);b.onclick=()=>{state.pick=s;box.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("modal-confirm").classList.remove("hidden")};box.appendChild(b)});$("modal-confirm").classList.remove("hidden");$("modal-confirm").textContent="تأیید حکم";$("modal-confirm").onclick=()=>{if(!state.pick)return;state.trump=state.pick;for(let p=0;p<4;p++)while(state.hands[p].length<13)state.hands[p].push(state.deck.pop());state.hands.forEach(sortHand);state.phase="play";state.turn=state.hakem;state.leader=state.hakem;$("modal").classList.add("hidden");render();$("hint").textContent="حکم "+suitNames[state.trump]+" شد؛ بازی شروع شد.";};
+}
+function cardHTML(c,extra=""){return '<span class="rank">'+c.r+'</span><span class="suit">'+c.s+'</span><span class="corner">'+c.s+'</span>'}
+function legalCards(p){let h=state.hands[p];if(!state.trick.length)return h.slice();let lead=state.trick[0].card.s,follow=h.filter(c=>c.s===lead);return follow.length?follow:h.slice()}
+function render(){if(!state)return;$("score-us").textContent=fa(state.score[0]);$("score-them").textContent=fa(state.score[1]);$("trump-mark").textContent=state.trump?"حکم: "+state.trump+" "+suitNames[state.trump]:"حکم انتخاب نشده";$("round-status").textContent="دست "+fa(state.handNo)+" · بردهای این دست "+fa(state.tricks[0])+" - "+fa(state.tricks[1]);
+ for(let p=1;p<4;p++){let backs=$("backs-"+p);backs.innerHTML="";for(let i=0;i<state.hands[p].length;i++){let el=document.createElement("span");el.className="card-back";backs.appendChild(el)}$("player-"+p).classList.toggle("active",state.phase==="play"&&state.turn===p)}
+ $("player-0").classList.toggle("active",state.phase==="play"&&state.turn===0);$("self-role").textContent="تیم شما · "+(state.phase==="play"&&state.turn===0?"نوبت شما":"منتظر نوبت");$("turn-light").classList.toggle("on",state.phase==="play"&&state.turn===0);
+ for(let p=0;p<4;p++){let slot=$("trick-"+p);slot.innerHTML="";let item=state.trick.find(x=>x.p===p);if(item){let c=item.card,el=document.createElement("div");el.className="playing-card"+(["♥","♦"].includes(c.s)?" red":"");el.innerHTML=cardHTML(c);slot.appendChild(el)}}
+ const hand=$("hand");hand.innerHTML="";let legal=state.phase==="play"&&state.turn===0&&!state.over?legalCards(0):[];state.hands[0].forEach(c=>{let b=document.createElement("button");b.type="button";b.className="hand-card"+(["♥","♦"].includes(c.s)?" red":"");b.innerHTML=cardHTML(c);b.disabled=!legal.some(x=>x===c);b.onclick=()=>play(0,c);hand.appendChild(b)});
+ if(state.phase==="play"&&state.turn===0&&!state.over)$("hint").textContent=state.trick.length?"خال شروع‌شده: "+suitNames[state.trick[0].card.s]+" · کارت مجاز رو بازی کن.":"نوبت شماست؛ هر کارتی می‌تونی شروع کنی.";
+}
+function strength(c,lead){if(c.s===state.trump)return 200+c.v;if(c.s===lead)return 100+c.v;return c.v}
+function winner(){let lead=state.trick[0].card.s;return state.trick.reduce((best,x)=>strength(x.card,lead)>strength(best.card,lead)?x:best).p}
+function play(p,c){if(state.over||state.phase!=="play"||state.turn!==p)return;let legal=legalCards(p);if(!legal.some(x=>x===c))return;let idx=state.hands[p].indexOf(c);if(idx<0)return;state.hands[p].splice(idx,1);state.trick.push({p,card:c});render();if(state.trick.length<4){state.turn=(p+1)%4;render();if(state.turn!==0)timer=setTimeout(aiTurn,650);else $("hint").textContent="نوبت شماست؛ باید از خال شروع‌شده پیروی کنی.";}else{let w=winner();state.tricks[team(w)]++;state.turn=w;render();$("hint").textContent=playerNames[w]+" این دور رو برد.";timer=setTimeout(()=>{state.trick=[];state.leader=w;state.turn=w;if(state.tricks[0]>=7||state.tricks[1]>=7){let t=state.tricks[0]>state.tricks[1]?0:1;state.score[t]++;if(state.score[t]>=7){finishMatch(t);return}nextHand(w);return}render();if(w!==0)aiTurn();else $("hint").textContent="دور بعد رو شما شروع می‌کنی.";},1250)}}
+function aiTurn(){if(state.over||state.phase!=="play"||state.turn===0)return;let p=state.turn,legal=legalCards(p);let c;if(!state.trick.length){let bySuit={};state.hands[p].forEach(x=>bySuit[x.s]=(bySuit[x.s]||[]).concat(x));let best=Object.values(bySuit).sort((a,b)=>b.length-a.length)[0]||legal;c=best.slice().sort((a,b)=>b.v-a.v)[0]}else{let lead=state.trick[0].card.s;let winning=legal.filter(x=>strength(x,lead)>Math.max(...state.trick.map(y=>strength(y.card,lead))));c=winning.length?winning.sort((a,b)=>a.v-b.v)[0]:legal.slice().sort((a,b)=>a.v-b.v)[0];}play(p,c)}
+function nextHand(prevWinner){state.handNo++;state.tricks=[0,0];state.trick=[];state.deck=[];for(const s of suits)for(let i=0;i<ranks.length;i++)state.deck.push({s,r:ranks[i],v:i});for(let i=state.deck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[state.deck[i],state.deck[j]]=[state.deck[j],state.deck[i]]}state.hands=[[],[],[],[]];for(let n=0;n<13;n++)for(let p=0;p<4;p++)state.hands[p].push(state.deck.pop());state.hands.forEach(sortHand);state.trump=null;state.hakem=prevWinner;state.turn=prevWinner;state.phase="choose";render();if(prevWinner===0)showTrump();else aiChooseTrump(prevWinner)}
+function aiChooseTrump(p){let counts={};state.hands[p].slice(0,5).forEach(c=>counts[c.s]=(counts[c.s]||0)+1);let chosen=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]||suits[0];state.trump=chosen;state.phase="play";state.leader=p;state.turn=p;render();$("hint").textContent=playerNames[p]+" حکم "+suitNames[chosen]+" رو انتخاب کرد.";if(p!==0)timer=setTimeout(aiTurn,700)}
+function finishMatch(t){state.over=true;render();$("modal").classList.remove("hidden");$("modal-title").textContent=t===0?"پیروزی تیم شما!":"این مسابقه رو حریف برد."; $("modal-text").textContent="نتیجه نهایی: "+fa(state.score[0])+" - "+fa(state.score[1]);$("suit-choices").innerHTML="";$("modal-confirm").classList.remove("hidden");$("modal-confirm").textContent="شروع مسابقه جدید";$("modal-confirm").onclick=fresh}
+$("new-game").addEventListener("click",fresh);fresh();
+})();
