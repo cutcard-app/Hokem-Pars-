@@ -55,9 +55,9 @@ button{font:inherit;color:inherit}
 @media(min-width:900px){.scene{min-height:calc(100vh - 230px)}.brand{height:350px}.brand-frame{height:240px}.game-actions{width:min(600px,48vw)}}
 @media(max-width:700px){
  .home-screen{padding:9px 8px 0;min-height:100svh}
- .topbar{gap:7px}.profile-button{gap:8px;padding:4px 12px 4px 5px}.avatar-ring{width:59px;height:59px;flex-basis:59px}.avatar{font-size:28px}.avatar-crown{top:-22px;left:15px;font-size:26px}.profile-copy strong{font-size:17px}.profile-copy small{font-size:11px}
+ .topbar{gap:7px;direction:ltr}.profile-button{gap:8px;padding:4px 12px 4px 5px}.avatar-ring{width:59px;height:59px;flex-basis:59px}.avatar{font-size:28px}.avatar-crown{top:-22px;left:15px;font-size:26px}.profile-copy strong{font-size:17px}.profile-copy small{font-size:11px}
  .top-actions{gap:8px}.coin-wallet{min-width:132px;height:43px;gap:7px;padding:4px 7px}.coin{width:29px;height:29px;font-size:16px}.coin-wallet strong{font-size:14px}.coin-wallet i{width:25px;height:25px;font-size:19px}.settings-top{width:47px;height:47px;font-size:27px}
- .scene{min-height:0;padding-bottom:7px}.scenic-art{inset:0 -8px 0}.scenic-art svg{width:145%;max-width:none;margin-left:-22.5%}.vignette{background:linear-gradient(0deg,#031311 0%,#03131155 15%,transparent 42%,#06181b33 100%)}
+ .scene{flex:0 0 auto;min-height:0;padding-bottom:7px}.scenic-art{inset:0 -8px 0}.scenic-art svg{width:145%;max-width:none;margin-left:-22.5%}.vignette{background:linear-gradient(0deg,#031311 0%,#03131155 15%,transparent 42%,#06181b33 100%)}
  .brand{width:min(570px,91vw);height:clamp(245px,34vh,315px);margin-top:0}
  .card-fan{top:12px;transform:translateX(-50%) scale(.78);transform-origin:top center}
  .royal-crown{top:-7px;font-size:62px}
@@ -67,9 +67,9 @@ button{font:inherit;color:inherit}
  .brand-name{font-size:clamp(50px,13vw,73px)}.persian-plaque{font-size:18px;min-width:160px;margin-top:10px;padding:3px 25px;border-width:2px}
  .brand-jewel{font-size:25px}
  .game-actions{width:min(540px,78vw);gap:10px;margin-top:1px}
- .game-button{height:66px;padding:6px 15px;gap:11px;border-width:3px}.game-icon{width:40px;flex-basis:40px;font-size:31px}.game-icon.people{font-size:27px;letter-spacing:-9px;padding-left:7px}.game-icon.bolt{font-size:42px}.game-button strong{font-size:clamp(16px,4.4vw,22px)}.game-arrow{font-size:39px}
+ .game-button{-webkit-appearance:none;appearance:none;color:#f7dda4;background:linear-gradient(100deg,#031719f5,#0a282cf5);height:66px;padding:6px 15px;gap:11px;border:3px double #dba949;border-radius:55px}.game-icon{width:40px;flex-basis:40px;font-size:31px}.game-icon.people{font-size:27px;letter-spacing:-9px;padding-left:7px}.game-icon.bolt{font-size:42px}.game-button strong{font-size:clamp(16px,4.4vw,22px)}.game-arrow{font-size:39px}
  .status-note{margin-top:4px;font-size:10px}
- .bottom-nav{min-height:116px;padding:24px 2% 8px;gap:3px;border-width:3px;border-radius:50% 50% 0 0 / 25% 25% 0 0}
+ .bottom-nav{direction:ltr;min-height:116px;padding:24px 2% 8px;gap:3px;border-width:3px;border-radius:50% 50% 0 0 / 25% 25% 0 0}
  .bottom-nav:before{inset:5px 5px 0;border-width:1px}.bottom-nav:after{top:6px;height:15px}
  .nav-icon{width:53px;height:53px;font-size:27px;border-width:2px}.bottom-nav button:nth-child(2) .nav-icon{font-size:37px}.bottom-nav button:nth-child(3) .nav-icon{font-size:31px}.nav-icon.ranking{font-size:31px}.bottom-nav small{font-size:10px}
 }
