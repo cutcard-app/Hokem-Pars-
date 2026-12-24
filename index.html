@@ -1,100 +1,106 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#061719">
-  <meta name="description" content="Hokem Pars — بازی حکم با شکوه و حال‌وهوای ایرانی">
-  <title>Hokem Pars | حُکم پارس</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061217"><meta name="description" content="Hokem Pars — حکم پارس">
+<title>HOKEM PARS | حکم پارس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="home-screen">
-  <div class="sky-texture" aria-hidden="true"></div>
-  <div class="scene-glow" aria-hidden="true"></div>
-
+  <div class="night-sky"></div>
+  <div class="stars"></div>
   <header class="topbar">
     <button class="profile-button" type="button" aria-label="پروفایل بازیکن">
-      <span class="avatar-frame"><span class="avatar-crown">♛</span><span class="avatar-face">م</span></span>
+      <span class="avatar-ring"><span class="avatar-crown">♛</span><span class="avatar">م</span></span>
       <span class="profile-copy"><strong>Mehrab</strong><small><b>★</b> سطح ۵</small></span>
     </button>
     <div class="top-actions">
-      <button class="coin-wallet" type="button" aria-label="موجودی سکه"><span class="coin">S</span><strong>۱۲,۴۵۰</strong><i>+</i></button>
+      <button class="coin-wallet" type="button" aria-label="موجودی سکه"><span class="coin">S</span><strong>12,450</strong><i>+</i></button>
       <button class="settings-top" type="button" data-section="settings" aria-label="تنظیمات">⚙</button>
     </div>
   </header>
 
-  <section class="main-stage" aria-label="منوی اصلی Hokem Pars">
-    <div class="iran-scene" aria-hidden="true">
-      <div class="storm-cloud cloud-one"></div><div class="storm-cloud cloud-two"></div>
-      <div class="mountains"><i></i><i></i><i></i></div>
-      <svg class="landmarks" viewBox="0 0 1100 720" preserveAspectRatio="xMidYMax meet">
+  <section class="scene" aria-label="منوی اصلی حکم پارس">
+    <div class="scenic-art" aria-hidden="true">
+      <svg viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMax slice">
         <defs>
-          <linearGradient id="stoneGold" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f0c77b"/><stop offset=".48" stop-color="#a87536"/><stop offset="1" stop-color="#382b20"/></linearGradient>
-          <linearGradient id="towerGold" x1="0" x2="1"><stop stop-color="#8d6535"/><stop offset=".48" stop-color="#f2d18a"/><stop offset="1" stop-color="#76512c"/></linearGradient>
-          <linearGradient id="nightCity" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#284451"/><stop offset="1" stop-color="#091a21"/></linearGradient>
-          <filter id="glow"><feGaussianBlur stdDeviation="9"/></filter>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#061923"/><stop offset=".48" stop-color="#173b4b"/><stop offset="1" stop-color="#081d25"/></linearGradient>
+          <linearGradient id="mount" x2=".2" y2="1"><stop stop-color="#e2e4df"/><stop offset=".18" stop-color="#687b87"/><stop offset=".58" stop-color="#263d4a"/><stop offset="1" stop-color="#102832"/></linearGradient>
+          <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#f6ce83"/><stop offset=".35" stop-color="#c18a48"/><stop offset="1" stop-color="#54391f"/></linearGradient>
+          <linearGradient id="tower" x2="1"><stop stop-color="#8e6335"/><stop offset=".45" stop-color="#f8d78e"/><stop offset=".7" stop-color="#c39451"/><stop offset="1" stop-color="#654526"/></linearGradient>
+          <linearGradient id="city" x2="0" y2="1"><stop stop-color="#1b3946"/><stop offset="1" stop-color="#06171d"/></linearGradient>
+          <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+          <filter id="shine"><feGaussianBlur stdDeviation="5"/></filter>
         </defs>
-        <path d="M0 450L90 370 150 410 230 330 300 405 380 345 465 425 555 345 630 410 720 315 820 405 910 330 1100 440V720H0Z" fill="#172f3a" opacity=".8"/>
-        <path d="M365 435L470 310 520 350 600 245 660 330 745 220 835 365 915 300 1100 440V720H350Z" fill="#253b4a"/>
-        <path d="M570 300l30-55 27 38 18-21 25 37 26-79 32 53 24-19 42 73-64-31-30 20-30-34-27 21-27-23-23 26z" fill="#c4c6c1" opacity=".62"/>
-        <path d="M0 470H1100V720H0Z" fill="url(#nightCity)"/>
-        <!-- Tehran skyline -->
-        <g fill="#132a33" stroke="#b48b50" stroke-opacity=".35" stroke-width="2">
-          <path d="M735 720V510h42v-38h26v248z M800 720V550h35v-62h25v232z M880 720V525h54v-35h20v230z M965 720V565h42v-50h20v205z M690 720V570h28v-34h18v184z"/>
+        <rect width="1200" height="1000" fill="url(#sky)"/>
+        <g fill="#a5c1cb" opacity=".14" filter="url(#soft)"><ellipse cx="145" cy="330" rx="260" ry="110"/><ellipse cx="1050" cy="260" rx="260" ry="130"/><ellipse cx="600" cy="190" rx="330" ry="70"/></g>
+        <g fill="#d9e3e3" opacity=".55"><circle cx="92" cy="185" r="2"/><circle cx="240" cy="98" r="2"/><circle cx="880" cy="120" r="2"/><circle cx="1080" cy="180" r="2"/><circle cx="740" cy="76" r="1.5"/><circle cx="430" cy="130" r="1.5"/></g>
+        <!-- Alborz mountains -->
+        <path d="M250 680L405 460 505 520 665 315 760 430 885 255 1030 480 1200 365V820H250Z" fill="url(#mount)"/>
+        <path d="M610 390l55-75 43 57 37-30 20 48-39-15-23 23-38-27-28 25zM835 330l50-75 38 59 32-26 43 55-55-22-29 17-36-26-20 18z" fill="#e1e4e0" opacity=".83"/>
+        <path d="M0 690L155 535 255 620 365 520 480 690V1000H0Z" fill="#142e38"/>
+        <!-- city -->
+        <path d="M0 720H1200V1000H0Z" fill="url(#city)"/>
+        <g fill="#0b2028" stroke="#9e7947" stroke-opacity=".35" stroke-width="2">
+          <path d="M690 1000V650h62v-72h32v422zM770 1000V720h44v-88h25v368zM850 1000V680h58v-44h28v364zM950 1000V745h50v-76h26v331zM1040 1000V700h70v-90h28v390zM610 1000V770h40v-54h25v284z"/>
         </g>
-        <g fill="#f3c56d" opacity=".65">
-          <path d="M747 535h7v11h-7z M763 535h7v11h-7z M747 558h7v11h-7z M763 558h7v11h-7z M811 575h7v12h-7z M827 575h7v12h-7z M890 550h8v12h-8z M910 550h8v12h-8z M890 575h8v12h-8z M910 575h8v12h-8z M976 590h7v12h-7z M993 590h7v12h-7z"/>
+        <g fill="#f3c879" opacity=".8">
+          <path d="M710 680h9v16h-9zm23 0h9v16h-9zm-23 31h9v16h-9zm23 31h9v16h-9zm69-54h8v15h-8zm20 0h8v15h-8zm-20 31h8v15h-8zm74-9h9v17h-9zm24 0h9v17h-9zm-24 34h9v17h-9zm103-1h9v16h-9zm23 0h9v16h-9zm77-48h9v16h-9zm23 0h9v16h-9z"/>
         </g>
         <!-- Milad Tower -->
-        <ellipse cx="955" cy="654" rx="88" ry="15" fill="#f2b958" opacity=".23" filter="url(#glow)"/>
-        <path d="M935 700L945 470 950 385 954 310 958 220 961 120 965 65 969 120 973 220 977 310 982 385 987 470 1000 700Z" fill="url(#towerGold)" stroke="#e9c47b" stroke-width="2"/>
-        <path d="M940 472Q963 445 986 472L1000 502Q963 522 925 502Z" fill="#c49a5b" stroke="#f4d18c" stroke-width="3"/>
-        <path d="M945 465Q963 445 981 465L989 482H937Z" fill="#e5bd75"/>
-        <path d="M948 385L963 358 978 385 985 410 940 410Z" fill="#9d7544" stroke="#e7c37d" stroke-width="3"/>
-        <path d="M957 350h14v-205h-14z" fill="url(#towerGold)"/>
-        <path d="M958 145h12l-6-88z" fill="#e5c27e"/>
-        <path d="M928 650h70M934 663h58" stroke="#f4d18c" stroke-width="4" opacity=".65"/>
-        <!-- Cyrus tomb, left foreground -->
-        <ellipse cx="175" cy="690" rx="220" ry="30" fill="#e8aa51" opacity=".25" filter="url(#glow)"/>
-        <path d="M-45 690H390V720H-45Z" fill="#2c251e"/>
-        <path d="M-25 655H360V690H-25Z M-5 618H330V655H-5Z M20 580H300V618H20Z M44 542H268V580H44Z" fill="url(#stoneGold)" stroke="#5d452d" stroke-width="4"/>
-        <path d="M50 542V430L82 385H225L265 430V542Z" fill="url(#stoneGold)" stroke="#654b30" stroke-width="5"/>
-        <path d="M76 430L95 402H215L240 430Z" fill="#d2a15d" stroke="#684b2d" stroke-width="3"/>
-        <path d="M112 542V464Q157 430 202 464V542Z" fill="#151d1d" stroke="#e4bd7a" stroke-width="5"/>
-        <path d="M100 462h115M105 480h105" stroke="#e4bd7a" stroke-width="4"/>
-        <g stroke="#6b4d2e" stroke-width="3" opacity=".8"><path d="M-5 635h335M20 598h280M45 561h220M60 445h190M70 510h185"/><path d="M35 618v35m70-35v35m70-35v35m70-35v35M55 580v35m70-35v35m70-35v35"/></g>
-        <g fill="#f5cb79" opacity=".65"><rect x="17" y="630" width="9" height="9"/><rect x="285" y="590" width="8" height="8"/><rect x="68" y="520" width="7" height="7"/><rect x="245" y="520" width="7" height="7"/></g>
+        <ellipse cx="1035" cy="887" rx="150" ry="30" fill="#ffc76d" opacity=".28" filter="url(#soft)"/>
+        <path d="M1000 1000L1020 610 1027 490 1031 355 1038 205 1043 130 1048 205 1054 355 1060 490 1070 610 1090 1000Z" fill="url(#tower)" stroke="#f4d18c" stroke-width="3"/>
+        <path d="M1005 635Q1040 585 1075 635L1100 680Q1040 715 980 680Z" fill="url(#tower)" stroke="#f4d18c" stroke-width="4"/>
+        <path d="M1017 490Q1040 458 1063 490L1080 540H1000Z" fill="#b8874c" stroke="#f0cf8a" stroke-width="4"/>
+        <path d="M1028 360h25v-205h-25z" fill="url(#tower)"/><path d="M1029 157h23l-11-95z" fill="#e6c27c"/>
+        <path d="M990 895h95m-90 17h85" stroke="#f6d48f" stroke-width="5" opacity=".75"/>
+        <!-- Tomb of Cyrus -->
+        <ellipse cx="185" cy="915" rx="255" ry="40" fill="#e9a94f" opacity=".25" filter="url(#soft)"/>
+        <path d="M-70 930H440V1000H-70Z" fill="#251e17"/>
+        <g fill="url(#stone)" stroke="#604326" stroke-width="5">
+          <path d="M-35 860H395V930H-35Z"/><path d="M-10 785H365V860H-10Z"/><path d="M18 715H335V785H18Z"/><path d="M45 650H305V715H45Z"/>
+          <path d="M55 650V480L88 420H255L294 480V650Z"/>
+          <path d="M76 478L103 443H239L272 478Z" fill="#d8a65f"/>
+        </g>
+        <path d="M120 650V535Q175 470 230 535V650Z" fill="#111a1c" stroke="#edc47a" stroke-width="7"/>
+        <path d="M108 535h134M112 558h126" stroke="#eac17a" stroke-width="5"/>
+        <g stroke="#684927" stroke-width="4" opacity=".85"><path d="M-10 890h390M15 820h345M40 750h295M60 680h250M70 485h210"/><path d="M55 865v45m75-45v45m75-45v45m75-45v45M80 795v45m75-45v45m75-45v45m-135-115v45m80-45v45"/></g>
+        <g fill="#f5c875" opacity=".7"><rect x="30" y="875" width="12" height="10"/><rect x="305" y="810" width="12" height="10"/><rect x="80" y="730" width="10" height="10"/><rect x="260" y="670" width="10" height="10"/></g>
+        <!-- dark foreground trees -->
+        <path d="M0 840q65-120 115-10q55-160 115-20q70-130 135 0q75-120 145 40v150H0zM760 880q60-150 120-15q65-170 130-5q70-130 120 0v140H760z" fill="#071b19" opacity=".95"/>
       </svg>
-      <div class="foreground-foliage"></div>
     </div>
+    <div class="vignette" aria-hidden="true"></div>
 
-    <div class="brand-emblem" aria-label="Hokem Pars">
+    <div class="brand">
       <div class="card-fan"><span>♠</span><span>♥</span><span>♣</span><span>♦</span></div>
-      <div class="crown">♛</div>
-      <div class="logo-plaque"><div class="logo-flourish">❧</div><div class="logo-type">HOKEM<br><em>PARS</em></div><div class="logo-persian">حُکم پارس</div><div class="logo-flourish right">❧</div></div>
-      <div class="logo-drop">✦</div>
+      <div class="royal-crown">♛</div>
+      <div class="brand-frame">
+        <span class="ornament ornament-left">❧</span><span class="ornament ornament-right">❧</span>
+        <div class="brand-name">HOKEM<br><em>PARS</em></div>
+        <div class="persian-plaque">حُکم پارس</div>
+      </div>
+      <div class="brand-jewel">✦</div>
     </div>
 
     <div class="game-actions">
-      <button class="game-button primary-action" type="button" data-action="online"><span class="game-icon">🏆</span><strong>شروع بازی آنلاین</strong><span class="game-arrow">›</span></button>
-      <button class="game-button" type="button" data-action="friends"><span class="game-icon">♟♟</span><strong>بازی با دوستان</strong><span class="game-arrow">›</span></button>
+      <button class="game-button primary-action" type="button" data-action="online"><span class="game-icon trophy">♜</span><strong>شروع بازی آنلاین</strong><span class="game-arrow">›</span></button>
+      <button class="game-button" type="button" data-action="friends"><span class="game-icon people">♟♟</span><strong>بازی با دوستان</strong><span class="game-arrow">›</span></button>
       <button class="game-button" type="button" data-action="quick"><span class="game-icon bolt">ϟ</span><strong>بازی سریع</strong><span class="game-arrow">›</span></button>
     </div>
-    <p class="status-note" id="status-note">آماده‌ای برای یک دست حکم؟</p>
+    <p class="status-note" id="status-note" aria-live="polite">آماده‌ای برای یک دست حکم؟</p>
   </section>
 
   <nav class="bottom-nav" aria-label="منوی پایین">
     <button type="button" data-section="shop"><span class="nav-icon">🛒</span><small>فروشگاه</small></button>
     <button type="button" data-section="trophies"><span class="nav-icon">★</span><small>افتخارات</small></button>
     <button type="button" data-section="stats"><span class="nav-icon">▥</span><small>آمار</small></button>
-    <button type="button" data-section="ranking"><span class="nav-icon ranking-icon">♟</span><small>رده‌بندی</small></button>
+    <button type="button" data-section="ranking"><span class="nav-icon ranking">♟</span><small>رده‌بندی</small></button>
     <button type="button" data-section="settings"><span class="nav-icon">⚙</span><small>تنظیمات</small></button>
   </nav>
 </main>
 <script src="app.js"></script>
-</body>
-</html>
+</body></html>
